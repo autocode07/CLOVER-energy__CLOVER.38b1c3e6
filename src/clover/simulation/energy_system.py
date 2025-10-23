@@ -133,7 +133,6 @@ def _calculate_backup_diesel_generator_usage(
             diesel_times,
         ).values
     )
-    unmet_energy = pd.DataFrame(unmet_energy.values - diesel_energy.values)
     diesel_energy = diesel_energy.abs()  # type: ignore
 
     return diesel_capacity, diesel_energy, diesel_fuel_usage, diesel_times, unmet_energy
